@@ -268,7 +268,7 @@ button {
 }
 
 .field-label,
-.birth-fieldset legend,
+.detail-fieldset legend,
 .choice-fieldset legend {
   color: #f3f4f5;
   font-size: 13px;
@@ -282,7 +282,7 @@ button {
 }
 
 .field-label input,
-.birth-fields select {
+.detail-fields select {
   width: 100%;
   height: 31px;
   border: 1px solid #b84748;
@@ -295,7 +295,7 @@ button {
 }
 
 .field-label input:valid,
-.birth-fields select:valid {
+.detail-fields select:valid {
   border-color: #22a77e;
 }
 
@@ -307,13 +307,19 @@ button {
   color: #858b92;
 }
 
+.field-hint {
+  color: #a4aaad;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
 .field-label input:focus,
-.birth-fields select:focus {
+.detail-fields select:focus {
   border-color: #20c391;
   box-shadow: 0 0 0 2px rgb(32 195 145 / 16%);
 }
 
-.birth-fieldset,
+.detail-fieldset,
 .choice-fieldset {
   min-width: 0;
   margin: 0;
@@ -321,33 +327,33 @@ button {
   border: 0;
 }
 
-.birth-fieldset {
+.detail-fieldset {
   margin-bottom: 10px;
 }
 
-.birth-fieldset legend,
+.detail-fieldset legend,
 .choice-fieldset legend {
   margin-bottom: 5px;
   padding: 0;
 }
 
-.birth-fields {
+.detail-fields {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 9px;
 }
 
-.birth-fields select {
+.detail-fields select {
   padding: 0 9px;
   border-color: #b84748;
   color: #f4f5f6;
 }
 
-.birth-fields select:invalid {
+.detail-fields select:invalid {
   color: #f4f5f6;
 }
 
-.birth-fields option {
+.detail-fields option {
   background: #202327;
 }
 
@@ -789,6 +795,18 @@ button {
   color: #4a7768;
 }
 
+.generated-count {
+  margin: 14px 0 -12px;
+  color: #626973;
+  font-size: 12px;
+  text-align: right;
+}
+
+.generated-count strong {
+  color: #20252b;
+  font-variant-numeric: tabular-nums;
+}
+
 .pokemon-picker {
   --small-pokemon-color: #19b989;
   --medium-pokemon-color: #428ce1;
@@ -863,5 +881,271 @@ button {
 
   .pokemon-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #dfe3e7;
+  border-radius: 7px;
+  background: #f5f7f8;
+}
+
+.language-toggle button {
+  min-height: 25px;
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #555d65;
+  font-size: 11px;
+}
+
+.language-toggle button.is-active {
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(22 29 36 / 16%);
+  color: #20252b;
+  font-weight: 600;
+}
+
+.manual-reset-button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid #cbd0d5;
+  border-radius: 6px;
+  background: #fff;
+  color: #30363c;
+  font-size: 12px;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.manual-reset-button:hover {
+  border-color: #e33335;
+  background: #fffafa;
+}
+
+.page-reset-button {
+  min-height: 28px;
+  padding: 3px 9px;
+}
+
+.manual-team-builder {
+  width: min(100%, 760px);
+  max-height: calc(100vh - 32px);
+  padding: 24px;
+}
+
+.manual-team-builder > p {
+  margin-bottom: 14px;
+}
+
+.manual-team-form {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.team-slots {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.team-slot {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 25px minmax(0, 1fr);
+  gap: 2px 7px;
+  padding: 8px;
+  border: 1px solid #3a4244;
+  border-radius: 8px;
+  background: #1b2021;
+  color: #e8ebeb;
+  text-align: left;
+}
+
+.team-slot.is-active {
+  border-color: #19b989;
+  box-shadow: 0 0 0 1px rgb(25 185 137 / 20%);
+}
+
+.team-slot.has-pokemon .team-slot-pokemon {
+  color: #b7f2dd;
+}
+
+.team-slot-number {
+  grid-row: span 2;
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 50%;
+  background: #30393a;
+  color: #d3dbdc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.team-slot-position {
+  overflow: hidden;
+  color: #a4aaad;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-slot-pokemon {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.manual-select-fields {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 11px;
+}
+
+.manual-select-fields label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  color: #e6e9e9;
+  font-size: 11px;
+}
+
+.manual-select-fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 35px;
+  padding: 0 8px;
+  border: 1px solid #424a4c;
+  border-radius: 6px;
+  outline: none;
+  background: #1b2021;
+  color: #f3f5f5;
+  font-size: 11px;
+}
+
+.manual-select-fields select:focus {
+  border-color: #19b989;
+}
+
+.active-slot-label {
+  flex: none;
+  margin: -4px 0 7px;
+  color: #b8c0c1;
+  font-size: 11px;
+}
+
+.manual-team-builder .pokemon-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-height: min(28vh, 220px);
+}
+
+.manual-team-builder .pokemon-option {
+  min-height: 62px;
+  padding: 5px 2px;
+}
+
+.manual-team-builder .pokemon-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.manual-builder-actions {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.manual-builder-actions .predict-button {
+  width: auto;
+  min-width: 150px;
+  padding: 0 15px;
+}
+
+.predict-button:disabled {
+  cursor: not-allowed;
+  background: #8d9297;
+  box-shadow: 0 3px 0 #656a6f;
+}
+
+.predict-button:disabled:hover {
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    gap: 10px;
+  }
+
+  .site-nav {
+    gap: 9px;
+  }
+
+  .manual-team-builder {
+    padding: 22px 14px 14px;
+  }
+
+  .team-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .manual-select-fields {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .manual-select-fields label {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
+
+  .manual-team-builder .pokemon-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: 24vh;
+  }
+
+  .manual-choice {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header {
+    padding: 0 10px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .brand-ball {
+    width: 29px;
+    height: 29px;
+  }
+
+  .site-nav {
+    gap: 5px;
+  }
+
+  .language-toggle button {
+    padding: 3px 5px;
   }
 }

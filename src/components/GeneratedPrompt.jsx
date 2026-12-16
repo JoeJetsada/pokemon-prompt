@@ -1,11 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
-function GeneratedPrompt({ prompt }) {
-  const [copyStatus, setCopyStatus] = useState('')
-
-  useEffect(() => {
-    setCopyStatus('')
-  }, [prompt])
+function GeneratedPrompt({ locale, prompt, text }) {
+  const [copyState, setCopyState] = useState({ prompt: '', status: '' })
+  const copyStatus = copyState.prompt === prompt ? copyState.status : ''
 
   async function handleCopy() {
     try {
@@ -14,23 +11,23 @@ function GeneratedPrompt({ prompt }) {
       }
 
       await navigator.clipboard.writeText(prompt)
-      setCopyStatus('copied')
+      setCopyState({ prompt, status: 'copied' })
     } catch (error) {
       console.error('Unable to copy the generated prompt.', error)
-      setCopyStatus('error')
+      setCopyState({ prompt, status: 'error' })
     }
   }
 
   return (
-    <section className="generated-prompt" aria-labelledby="generated-prompt-title">
+    <section className="generated-prompt" aria-labelledby="generated-prompt-title" lang={locale}>
       <div className="generated-prompt-header">
-        <h2 id="generated-prompt-title">Your generated prompt</h2>
+        <h2 id="generated-prompt-title">{text.generatedPrompt}</h2>
         <button className="prompt-copy-button" onClick={handleCopy} type="button">
-          Copy all
+          {text.copyAll}
         </button>
       </div>
       <textarea
-        aria-label="Generated Pokémon prompt"
+        aria-label={text.promptTextareaLabel}
         className="generated-prompt-textarea"
         readOnly
         rows={20}
@@ -39,12 +36,12 @@ function GeneratedPrompt({ prompt }) {
       {copyStatus && (
         <p className={`prompt-copy-status ${copyStatus}`} role="status">
           {copyStatus === 'copied'
-            ? 'คัดลอก prompt ทั้งหมดแล้ว'
-            : 'คัดลอกไม่สำเร็จ กรุณาคัดลอกจากกล่องข้อความด้วยตนเอง'}
+            ? text.copied
+            : text.copyFailed}
         </p>
       )}
       <p className="prompt-copy-note">
-        Use this prompt with an AI image generator and upload your own photo as the character reference.
+        {text.promptHelp}
       </p>
     </section>
   )

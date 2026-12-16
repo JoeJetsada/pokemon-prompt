@@ -9,12 +9,14 @@ const lightingByColor = {
   Purple: 'Vibrant magenta and cyan neon accents cutting through moody dark shadows, sleek rim highlights, modern anime key visual lighting, bold contrast',
 }
 
-const sceneByTimeOfDay = {
+export const sceneByTimeOfDay = {
   Morning: 'grand Pokémon League champion hall',
   Afternoon: 'ancient desert temple',
   Evening: 'futuristic stadium roof',
   Night: 'snowy mountain peak',
 }
+
+export const lightingOptions = ['Red', 'Blue', 'Green', 'Yellow', 'Black', 'Purple']
 
 const pronounsByGender = {
   Male: { description: 'male', subject: 'He', verb: 'sits', possessive: 'his' },
@@ -26,8 +28,35 @@ function getParity(value) {
   return value % 2
 }
 
-function getNameLengthParity(name) {
-  return Array.from(name).length % 2
+function getNameLengthParity(nickname) {
+  return Array.from(nickname).length % 2
+}
+
+function getDigitSumParity(fiveDigitNumber) {
+  if (!/^\d{5}$/.test(fiveDigitNumber)) {
+    throw new Error('The value must contain exactly five digits.')
+  }
+
+  const digitSum = Array.from(fiveDigitNumber).reduce((sum, digit) => sum + Number(digit), 0)
+  return getParity(digitSum)
+}
+
+function getLivingPreferenceParity(householdPreference) {
+  if (householdPreference === 'alone') return 1
+  if (householdPreference === 'withOthers') return 0
+  throw new Error('Choose a valid living preference.')
+}
+
+function getPetPreferenceParity(petPreference) {
+  if (petPreference === 'dog') return 1
+  if (petPreference === 'cat') return 0
+  throw new Error('Choose dogs or cats.')
+}
+
+function getLandscapePreferenceParity(landscapePreference) {
+  if (landscapePreference === 'sea') return 1
+  if (landscapePreference === 'mountain') return 0
+  throw new Error('Choose the sea or mountains.')
 }
 
 function choosePokemon(size, parity, usedIds, random) {
@@ -51,41 +80,53 @@ function formatPokemon(pokemon) {
 }
 
 export function generatePokemonPrompt({
-  firstName,
-  lastName,
-  day,
-  month,
-  year,
+  nickname,
+  fiveDigitNumber,
+  petPreference,
+  landscapePreference,
+  householdPreference,
   gender,
   favoriteColor,
   timeOfDay,
-  manualPokemon,
+  manualTeam,
+  scene: selectedScene,
+  atmosphere: selectedAtmosphere,
   random = Math.random,
 }) {
   const pronouns = pronounsByGender[gender]
-  const lighting = lightingByColor[favoriteColor]
-  const scene = sceneByTimeOfDay[timeOfDay]
+  const lighting = lightingByColor[selectedAtmosphere || favoriteColor]
+  const scene = sceneByTimeOfDay[selectedScene || timeOfDay]
 
   if (!pronouns || !lighting || !scene) {
     throw new Error('The selected gender, color, or time of day is not supported.')
   }
 
   const usedIds = new Set()
-  const team = [
-    choosePokemon('large', getNameLengthParity(firstName), usedIds, random),
-    choosePokemon('large', getNameLengthParity(lastName), usedIds, random),
-    choosePokemon('medium', getParity(Number(day)), usedIds, random),
-    choosePokemon('medium', getParity(Number(month)), usedIds, random),
-    choosePokemon('small', getParity(Number(String(year).slice(-1))), usedIds, random),
-  ]
+  let team
 
-  const validManualPokemon = manualPokemon
-    && pokemonDatabase.find((pokemon) => pokemon.id === manualPokemon.id)
-  const sixthPokemon = validManualPokemon && !usedIds.has(validManualPokemon.id)
-    ? validManualPokemon
-    : choosePokemon(null, null, usedIds, random)
-  usedIds.add(sixthPokemon.id)
-  team.push(sixthPokemon)
+  if (manualTeam) {
+    if (!Array.isArray(manualTeam) || manualTeam.length !== 6) {
+      throw new Error('Manual team must contain exactly six Pokémon.')
+    }
+
+    team = manualTeam.map((selection) => {
+      const pokemon = pokemonDatabase.find((entry) => entry.id === selection.id)
+      if (!pokemon) {
+        throw new Error('Manual team contains an unknown Pokémon.')
+      }
+      return pokemon
+    })
+  } else {
+    team = [
+      choosePokemon('large', getNameLengthParity(nickname), usedIds, random),
+      choosePokemon('large', getDigitSumParity(fiveDigitNumber), usedIds, random),
+      choosePokemon('medium', getPetPreferenceParity(petPreference), usedIds, random),
+      choosePokemon('medium', getLandscapePreferenceParity(landscapePreference), usedIds, random),
+      choosePokemon('small', getLivingPreferenceParity(householdPreference), usedIds, random),
+    ]
+
+    team.push(choosePokemon(null, null, usedIds, random))
+  }
 
   return `Create an epic, ultra-detailed anime illustration of a ${pronouns.description} Pokémon Champion sitting confidently on an ancient weathered stone throne with a carved Poké Ball emblem, set within the ${scene}. The champion's facial features, skin tone, confident expression, and hairstyle should closely match the uploaded reference photo. Maintain a strong likeness to the reference image. The trainer's outfit should match the reference image. ${pronouns.subject} ${pronouns.verb} in a relaxed, commanding champion pose—leaning slightly forward with one hand raised near ${pronouns.possessive} temple/forehead and the other resting on the stone armrest.
 

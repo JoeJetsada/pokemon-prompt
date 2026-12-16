@@ -1,10 +1,10 @@
 import { PokeballIcon } from './Icons.jsx'
 
-function PromptHeading() {
+function PromptHeading({ text }) {
   return (
     <div className="page-heading">
       <h1 id="page-title">Pokemon Pr<PokeballIcon className="heading-ball" />mpt</h1>
-      <p>Step 1: Predict Your Pokemon</p>
+      <p>{text.step}</p>
     </div>
   )
 }
