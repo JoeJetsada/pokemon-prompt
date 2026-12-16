@@ -8,7 +8,6 @@ function PokemonPromptForm({
   onGenderChange,
   onSubmit,
   onTimeOfDayChange,
-  prediction,
   timeOfDay,
 }) {
   return (
@@ -44,8 +43,8 @@ function PokemonPromptForm({
           <label className="visually-hidden" htmlFor="birth-month">Month</label>
           <select id="birth-month" name="month" defaultValue="" required>
             <option value="" disabled>Month</option>
-            {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map((month) => (
-              <option key={month} value={month}>{month}</option>
+            {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map((month, index) => (
+              <option key={month} value={index + 1}>{month}</option>
             ))}
           </select>
           <label className="visually-hidden" htmlFor="birth-year">Year</label>
@@ -119,12 +118,6 @@ function PokemonPromptForm({
         <SparkleIcon /> Predict Pokemon
       </button>
 
-      {prediction && (
-        <div className="prediction-result" role="status">
-          <span className="result-emoji" aria-hidden="true">{prediction.emoji}</span>
-          <span>Your Pokemon partner is <strong>{prediction.name}</strong>!</span>
-        </div>
-      )}
     </form>
   )
 }
