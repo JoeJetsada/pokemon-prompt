@@ -104,15 +104,16 @@ function getLandscapePreferenceParity(landscapePreference) {
   throw new Error('Choose the sea or mountains.')
 }
 
-function choosePokemon(size, parity, usedIds, random) {
+function choosePokemon(size, parity, usedIds, random, canFly = null) {
   const candidates = pokemonDatabase.filter((pokemon) => (
     (size === null || pokemon.size === size)
     && (parity === null || pokemon.id % 2 === parity)
+    && (canFly === null || pokemon.canFly === canFly)
     && !usedIds.has(pokemon.id)
   ))
 
   if (candidates.length === 0) {
-    throw new Error(`No unused ${size} Pokemon match the requested ID parity.`)
+    throw new Error(`No unused Pokemon match the requested size, ID parity, and flight requirement.`)
   }
 
   const pokemon = candidates[Math.floor(random() * candidates.length)]
@@ -172,7 +173,7 @@ export function generatePokemonPrompt({
       choosePokemon('small', getLivingPreferenceParity(householdPreference), usedIds, random),
     ]
 
-    team.push(choosePokemon(null, null, usedIds, random))
+    team.push(choosePokemon(null, null, usedIds, random, true))
   }
 
   const variation = championVariation === 'Random'
