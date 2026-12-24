@@ -580,9 +580,16 @@ button {
 
   .manual-team-builder {
     width: 100%;
+    height: calc(100dvh - 16px);
     max-height: calc(100dvh - 16px);
     margin: auto 0;
     padding: 18px 10px 12px;
+    overflow: hidden;
+  }
+
+  .manual-team-form {
+    height: 100%;
+    overflow: hidden;
   }
 
   .manual-team-builder .team-slots {
@@ -590,8 +597,10 @@ button {
   }
 
   .manual-team-builder .pokemon-grid {
-    min-height: 180px;
-    max-height: 32dvh;
+    min-height: 140px;
+    flex: 1;
+    max-height: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .manual-team-builder .pokemon-option {
@@ -869,6 +878,18 @@ button {
   color: #b0b6b9;
   font-size: 13px;
   text-align: center;
+}
+
+.pokemon-load-more {
+  min-height: 34px;
+  flex: none;
+  margin-top: 8px;
+  border: 1px solid #19b989;
+  border-radius: 6px;
+  background: rgb(25 185 137 / 13%);
+  color: #b7f2dd;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 @media (max-width: 600px) {

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { pokemonDatabase } from '../data/pokemon.js'
 import { championVariations, lightingOptions, sceneByTimeOfDay } from '../utils/generatePokemonPrompt.js'
 
@@ -23,10 +23,21 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
   const [scene, setScene] = useState('')
   const [atmosphere, setAtmosphere] = useState('')
   const [championVariation, setChampionVariation] = useState('Random')
+  const [visiblePokemonCount, setVisiblePokemonCount] = useState(60)
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [])
 
   const filteredPokemon = pokemonDatabase.filter((pokemon) => (
     pokemon.name.toLowerCase().includes(search.trim().toLowerCase())
   ))
+  const visiblePokemon = filteredPokemon.slice(0, visiblePokemonCount)
   const isComplete = team.every(Boolean) && gender && scene && atmosphere
 
   function handlePokemonSelect(pokemon) {
@@ -46,6 +57,7 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
     setScene('')
     setAtmosphere('')
     setChampionVariation('Random')
+    setVisiblePokemonCount(60)
   }
 
   function handleSubmit(event) {
@@ -164,7 +176,10 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
             autoComplete="off"
             className="picker-search"
             id="pokemon-search"
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => {
+              setSearch(event.target.value)
+              setVisiblePokemonCount(60)
+            }}
             placeholder={text.searchPokemon}
             type="search"
             value={search}
@@ -173,7 +188,7 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
             {text.slot} {activeSlot + 1}: {text[teamPositions[activeSlot]]}
           </p>
           <div className="pokemon-grid">
-            {filteredPokemon.map((pokemon) => (
+            {visiblePokemon.map((pokemon) => (
               <button
                 aria-label={`${text.slot} ${activeSlot + 1}: ${pokemon.name}, ${pokemon.size}`}
                 className={`pokemon-option ${team.some((selection) => selection?.id === pokemon.id) ? 'is-selected' : ''}`}
@@ -197,6 +212,15 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
               <p className="pokemon-search-empty">{text.noPokemon}</p>
             )}
           </div>
+          {visiblePokemon.length < filteredPokemon.length && (
+            <button
+              className="pokemon-load-more"
+              onClick={() => setVisiblePokemonCount((count) => count + 60)}
+              type="button"
+            >
+              {text.loadMore}
+            </button>
+          )}
 
           <div className="manual-builder-actions">
             <button className="manual-reset-button" onClick={resetSelections} type="button">
