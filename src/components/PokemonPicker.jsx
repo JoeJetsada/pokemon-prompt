@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { pokemonDatabase } from '../data/pokemon.js'
-import { lightingOptions, sceneByTimeOfDay } from '../utils/generatePokemonPrompt.js'
+import { championVariations, lightingOptions, sceneByTimeOfDay } from '../utils/generatePokemonPrompt.js'
 
 const teamPositions = [
   'topLeft',
@@ -11,6 +11,10 @@ const teamPositions = [
   'hovering',
 ]
 
+function getPokemonImage(pokemon) {
+  return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pokemon.id}.png`
+}
+
 function PokemonPicker({ locale, onClose, onSubmit, text }) {
   const [team, setTeam] = useState(Array(6).fill(null))
   const [activeSlot, setActiveSlot] = useState(0)
@@ -18,6 +22,7 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
   const [gender, setGender] = useState('')
   const [scene, setScene] = useState('')
   const [atmosphere, setAtmosphere] = useState('')
+  const [championVariation, setChampionVariation] = useState('Random')
 
   const filteredPokemon = pokemonDatabase.filter((pokemon) => (
     pokemon.name.toLowerCase().includes(search.trim().toLowerCase())
@@ -25,13 +30,11 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
   const isComplete = team.every(Boolean) && gender && scene && atmosphere
 
   function handlePokemonSelect(pokemon) {
-    setTeam((currentTeam) => {
-      const nextTeam = [...currentTeam]
-      nextTeam[activeSlot] = pokemon
-      return nextTeam
-    })
+    const nextTeam = [...team]
+    nextTeam[activeSlot] = pokemon
+    setTeam(nextTeam)
 
-    const nextEmptySlot = team.findIndex((selection, index) => index !== activeSlot && !selection)
+    const nextEmptySlot = nextTeam.findIndex((selection) => !selection)
     if (nextEmptySlot !== -1) setActiveSlot(nextEmptySlot)
   }
 
@@ -42,12 +45,13 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
     setGender('')
     setScene('')
     setAtmosphere('')
+    setChampionVariation('Random')
   }
 
   function handleSubmit(event) {
     event.preventDefault()
     if (!isComplete) return
-    onSubmit({ team, gender, scene, atmosphere })
+    onSubmit({ team, gender, scene, atmosphere, championVariation })
   }
 
   const localizedSceneNames = {
@@ -103,7 +107,12 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
                 <span className="team-slot-number">{index + 1}</span>
                 <span className="team-slot-position">{text[position]}</span>
                 <span className="team-slot-pokemon">
-                  {team[index] ? team[index].name : text.selectPokemon}
+                  {team[index] ? (
+                    <>
+                      <img src={getPokemonImage(team[index])} alt="" />
+                      <span>{team[index].name}</span>
+                    </>
+                  ) : text.selectPokemon}
                 </span>
               </button>
             ))}
@@ -137,6 +146,17 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
                 ))}
               </select>
             </label>
+            <label>
+              {text.championPose}
+              <select value={championVariation} onChange={(event) => setChampionVariation(event.target.value)}>
+                <option value="Random">{text.randomPose}</option>
+                {championVariations.map((variation) => (
+                  <option key={variation.id} value={variation.id}>
+                    {locale === 'th' ? variation.styleTh : variation.style}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
 
           <label className="visually-hidden" htmlFor="pokemon-search">{text.searchPokemon}</label>
@@ -156,13 +176,19 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
             {filteredPokemon.map((pokemon) => (
               <button
                 aria-label={`${text.slot} ${activeSlot + 1}: ${pokemon.name}, ${pokemon.size}`}
-                className="pokemon-option"
+                className={`pokemon-option ${team.some((selection) => selection?.id === pokemon.id) ? 'is-selected' : ''}`}
                 key={pokemon.id}
                 onClick={() => handlePokemonSelect(pokemon)}
                 style={{ '--pokemon-color': `var(--${pokemon.size}-pokemon-color)` }}
                 type="button"
               >
                 <span className="pokemon-id">#{String(pokemon.id).padStart(3, '0')}</span>
+                <img
+                  className="pokemon-image"
+                  src={getPokemonImage(pokemon)}
+                  alt={pokemon.name}
+                  loading="lazy"
+                />
                 <span className="pokemon-name">{pokemon.name}</span>
                 <span className="pokemon-type">{pokemon.size}</span>
               </button>

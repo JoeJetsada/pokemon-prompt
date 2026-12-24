@@ -34,6 +34,7 @@ function PokemonPromptPage() {
         gender,
         favoriteColor,
         timeOfDay,
+        locale,
       })
       setGeneratedPrompt(prompt)
       setGeneratedCount((count) => count + 1)
@@ -44,13 +45,15 @@ function PokemonPromptPage() {
     }
   }
 
-  function handleManualSubmit({ team, gender: selectedGender, scene, atmosphere }) {
+  function handleManualSubmit({ team, gender: selectedGender, scene, atmosphere, championVariation: selectedChampionVariation }) {
     try {
       const prompt = generatePokemonPrompt({
         gender: selectedGender,
         manualTeam: team,
         scene,
         atmosphere,
+        championVariation: selectedChampionVariation,
+        locale,
       })
       setGeneratedPrompt(prompt)
       setGeneratedCount((count) => count + 1)

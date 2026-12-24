@@ -14,8 +14,6 @@ function PokemonPromptForm({
 }) {
   return (
     <form className="prompt-card" key={resetKey} onSubmit={onSubmit}>
-      <div className="card-decoration card-decoration-top" aria-hidden="true" />
-      <div className="card-decoration card-decoration-bottom" aria-hidden="true" />
       <div className="card-heading">
         <h2><SparkleIcon /> {text.formTitle}</h2>
         <p>{text.formDescription}</p>

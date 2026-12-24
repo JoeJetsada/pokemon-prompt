@@ -18,6 +18,51 @@ export const sceneByTimeOfDay = {
 
 export const lightingOptions = ['Red', 'Blue', 'Green', 'Yellow', 'Black', 'Purple']
 
+export const championVariations = [
+  {
+    id: 'throne',
+    style: 'On the ancient throne',
+    styleTh: 'บนบัลลังก์โบราณ',
+    th: 'นั่งอย่างมั่นใจบนบัลลังก์หินโบราณผุกร่อนที่แกะสลักตราสัญลักษณ์โปเกบอล ในท่าทางผ่อนคลายแต่ยังทรงอำนาจ—เอนตัวไปข้างหน้าเล็กน้อย มือข้างหนึ่งยกขึ้นใกล้ขมับ และอีกข้างวางบนที่พักแขนหิน',
+    en: 'A Pokémon Champion sitting confidently on a weathered ancient stone throne carved with a Poké Ball emblem. The champion sits in a relaxed yet formidable posture—leaning slightly forward with one hand raised near the temple and the other resting on the stone armrest.',
+  },
+  {
+    id: 'leagueDoors',
+    style: 'At the League doors',
+    styleTh: 'หน้าประตูหอแชมเปียน',
+    th: 'ยืนพิงเสาหินหน้าประตูห้องโถงแชมเปียนที่ประดับธงโปเกบอลขนาดยักษ์ ในท่าทางสงบแต่ทรงพลัง—กอดอกหลวม ๆ ก้มหน้าลงเล็กน้อยและจ้องมองตรงอย่างเฉียบคม',
+    en: 'A Pokémon Champion leaning confidently against a massive marble pillar in front of the Champion Hall doors, adorned with giant Poké Ball banners. Arms are loosely crossed, one shoulder rests against the pillar, and the head is tilted slightly down with a sharp gaze.',
+  },
+  {
+    id: 'battlePlatform',
+    style: 'Battle-ready arena',
+    styleTh: 'พร้อมต่อสู้บนแท่นประลอง',
+    th: 'ยืนกลางแท่นประลองลอยฟ้าที่พื้นแกะลวดลายสนามแบทเทิลและตราสัญลักษณ์โปเกบอลเรืองแสง ในท่าพร้อมต่อสู้—ก้าวเท้าเล็กน้อย มือข้างหนึ่งไว้ในกระเป๋า และอีกข้างชูโปเกบอลขึ้นระดับสายตา',
+    en: 'A Pokémon Champion standing at the center of a floating battle platform engraved with battlefield markings and a glowing Poké Ball emblem. The champion takes a half-step forward, one hand calmly tucked into a pocket, and the other holding a Poké Ball at eye level.',
+  },
+  {
+    id: 'towerBalcony',
+    style: 'Tower balcony',
+    styleTh: 'ระเบียงบนยอดหอคอย',
+    th: 'นั่งห้อยขาบนระเบียงหินสูงเสียดฟ้าของหอคอยโปเกมอนลีกขนาบด้วยรูปปั้นมังกรคู่ ในท่าผ่อนคลายและอิสระ—เอนตัวไปด้านหลัง มือยันพื้นหินและยิ้มมุมปากอย่างผู้ชนะ',
+    en: 'A Pokémon Champion sitting with legs dangling over a towering stone balcony at the top of the Pokémon League spire, flanked by twin dragon statues. The champion leans back with both hands braced on the stone ledge and looks toward the sky with a victorious smirk.',
+  },
+  {
+    id: 'grandStairs',
+    style: 'Grand throne stairs',
+    styleTh: 'บันไดสู่บัลลังก์',
+    th: 'ยืนอยู่บนบันไดหินอ่อนที่ปูพรมแดงเข้มซึ่งนำไปสู่แท่นบูชาสัญลักษณ์โปเกบอลทองคำ ในท่าทางสง่างามและกดดัน—เอี้ยวตัวหันมามอง มือข้างหนึ่งไพล่หลังและอีกข้างเชิญให้เข้าท้าประลอง',
+    en: 'A Pokémon Champion standing on grand marble stairs lined with deep crimson carpet, leading to an altar with a golden Poké Ball emblem. The champion glances back over a shoulder, one hand behind the back and the other extended in an invitation to challenge.',
+  },
+  {
+    id: 'glassWindow',
+    style: 'Strategic window',
+    styleTh: 'หน้ากระจกหน้าต่างโค้ง',
+    th: 'ยืนหน้ากระจกหน้าต่างโค้งมหึมาในห้องรับรองแชมเปียนที่กรอบเหล็กดัดเป็นรูปโปเกบอล ในท่าทางนักวางกลยุทธ์—หันข้างมองนอกหน้าต่าง มือจับคางคิดอย่างเยือกเย็นและถือโปเกบอลแนบลำตัว',
+    en: 'A Pokémon Champion standing before a colossal arched window inside the Champion lounge, with wrought-iron framing shaped like a Poké Ball emblem. The champion looks outward in profile, one hand thoughtfully resting on the chin and the other holding a Poké Ball at the side.',
+  },
+]
+
 const pronounsByGender = {
   Male: { description: 'male', subject: 'He', verb: 'sits', possessive: 'his' },
   Female: { description: 'female', subject: 'She', verb: 'sits', possessive: 'her' },
@@ -91,6 +136,8 @@ export function generatePokemonPrompt({
   manualTeam,
   scene: selectedScene,
   atmosphere: selectedAtmosphere,
+  championVariation = 'Random',
+  locale = 'en',
   random = Math.random,
 }) {
   const pronouns = pronounsByGender[gender]
@@ -128,7 +175,12 @@ export function generatePokemonPrompt({
     team.push(choosePokemon(null, null, usedIds, random))
   }
 
-  return `Create an epic, ultra-detailed anime illustration of a ${pronouns.description} Pokémon Champion sitting confidently on an ancient weathered stone throne with a carved Poké Ball emblem, set within the ${scene}. The champion's facial features, skin tone, confident expression, and hairstyle should closely match the uploaded reference photo. Maintain a strong likeness to the reference image. The trainer's outfit should match the reference image. ${pronouns.subject} ${pronouns.verb} in a relaxed, commanding champion pose—leaning slightly forward with one hand raised near ${pronouns.possessive} temple/forehead and the other resting on the stone armrest.
+  const variation = championVariation === 'Random'
+    ? championVariations[Math.floor(random() * championVariations.length)]
+    : championVariations.find((entry) => entry.id === championVariation) || championVariations[0]
+  const championDescription = locale === 'th' ? variation.th : variation.en
+
+  return `Create an epic, ultra-detailed anime illustration of a ${pronouns.description} Pokémon Champion in the following pose: ${championDescription} Set within the ${scene}. The champion's facial features, skin tone, confident expression, and hairstyle should closely match the uploaded reference photo. Maintain a strong likeness to the reference image. The trainer's outfit should match the reference image. Use ${pronouns.subject.toLowerCase() === 'they' ? 'a gender-neutral' : pronouns.description} presentation.
 
 ART STYLE: High-end modern Japanese anime key visual, clean crisp lineart, vibrant cel-shading with soft painterly gradients, cinematic anime movie poster aesthetic (inspired by modern Pokémon anime specials and ufotable/MAPPA lighting), dynamic composition.
 
