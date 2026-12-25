@@ -844,6 +844,49 @@ button {
   border-color: #19b989;
 }
 
+.pokemon-filter-buttons {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.pokemon-filter-button {
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid #424a4c;
+  border-radius: 6px;
+  background: #1b2021;
+  color: #b8c0c1;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pokemon-filter-button.is-active {
+  border-color: #19b989;
+  background: rgb(25 185 137 / 13%);
+  color: #b7f2dd;
+}
+
+.pokemon-type-select {
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid #424a4c;
+  border-radius: 6px;
+  background: #1b2021;
+  color: #b8c0c1;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pokemon-type-select.is-active {
+  border-color: #19b989;
+  background: rgb(25 185 137 / 13%);
+  color: #b7f2dd;
+}
+
 .pokemon-grid {
   min-height: 0;
   max-height: 55vh;

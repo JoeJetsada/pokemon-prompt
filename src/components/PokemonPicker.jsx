@@ -12,6 +12,7 @@ const teamPositions = [
 ]
 
 function getPokemonImage(pokemon) {
+  if (pokemon.imageUrl) return pokemon.imageUrl
   return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pokemon.id}.png`
 }
 
@@ -25,6 +26,8 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
   const [championVariation, setChampionVariation] = useState('Random')
   const pokemonPageSize = 60
   const [pokemonPageIndex, setPokemonPageIndex] = useState(0)
+  const [pokemonFilter, setPokemonFilter] = useState('all')
+  const [pokemonType, setPokemonType] = useState('')
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
@@ -35,9 +38,15 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
     }
   }, [])
 
-  const filteredPokemon = pokemonDatabase.filter((pokemon) => (
-    pokemon.name.toLowerCase().includes(search.trim().toLowerCase())
-  ))
+  const filteredPokemon = pokemonDatabase.filter((pokemon) => {
+    const matchesSearch = pokemon.name.toLowerCase().includes(search.trim().toLowerCase())
+    const matchesFilter = pokemonFilter === 'mega'
+      ? pokemon.name.startsWith('Mega ')
+      : pokemonFilter === 'type'
+        ? !pokemon.name.startsWith('Mega ') && pokemon.types?.includes(pokemonType)
+        : true
+    return matchesSearch && matchesFilter
+  })
   const pokemonPageCount = Math.ceil(filteredPokemon.length / pokemonPageSize)
   const visiblePokemon = filteredPokemon.slice(
     pokemonPageIndex * pokemonPageSize,
@@ -63,6 +72,8 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
     setAtmosphere('')
     setChampionVariation('Random')
     setPokemonPageIndex(0)
+    setPokemonFilter('all')
+    setPokemonType('')
   }
 
   function changePokemonPage(nextPageIndex) {
@@ -184,6 +195,45 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
           </div>
 
           <label className="visually-hidden" htmlFor="pokemon-search">{text.searchPokemon}</label>
+          <div className="pokemon-filter-buttons" aria-label={text.pokemonFilter}>
+            <button
+              className={`pokemon-filter-button ${pokemonFilter === 'all' ? 'is-active' : ''}`}
+              onClick={() => {
+                setPokemonFilter('all')
+                setPokemonPageIndex(0)
+              }}
+              type="button"
+            >
+              {text.allPokemon}
+            </button>
+            <select
+              aria-label={text.pokemonTypeFilter}
+              className={`pokemon-type-select ${pokemonFilter === 'type' ? 'is-active' : ''}`}
+              onChange={(event) => {
+                setPokemonFilter(event.target.value ? 'type' : 'all')
+                setPokemonType(event.target.value)
+                setPokemonPageIndex(0)
+              }}
+              value={pokemonFilter === 'type' ? pokemonType : ''}
+            >
+              <option value="">{text.pokemonTypeFilter}</option>
+              {['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'].map((type) => (
+                <option key={type} value={type}>
+                  {text[type] || type}
+                </option>
+              ))}
+            </select>
+            <button
+              className={`pokemon-filter-button ${pokemonFilter === 'mega' ? 'is-active' : ''}`}
+              onClick={() => {
+                setPokemonFilter('mega')
+                setPokemonPageIndex(0)
+              }}
+              type="button"
+            >
+              {text.megaPokemon}
+            </button>
+          </div>
           <input
             autoComplete="off"
             className="picker-search"
