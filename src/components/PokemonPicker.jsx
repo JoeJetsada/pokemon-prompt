@@ -23,7 +23,8 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
   const [scene, setScene] = useState('')
   const [atmosphere, setAtmosphere] = useState('')
   const [championVariation, setChampionVariation] = useState('Random')
-  const [visiblePokemonCount, setVisiblePokemonCount] = useState(60)
+  const pokemonPageSize = 60
+  const [pokemonPageIndex, setPokemonPageIndex] = useState(0)
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
@@ -37,7 +38,11 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
   const filteredPokemon = pokemonDatabase.filter((pokemon) => (
     pokemon.name.toLowerCase().includes(search.trim().toLowerCase())
   ))
-  const visiblePokemon = filteredPokemon.slice(0, visiblePokemonCount)
+  const pokemonPageCount = Math.ceil(filteredPokemon.length / pokemonPageSize)
+  const visiblePokemon = filteredPokemon.slice(
+    pokemonPageIndex * pokemonPageSize,
+    (pokemonPageIndex + 1) * pokemonPageSize,
+  )
   const isComplete = team.every(Boolean) && gender && scene && atmosphere
 
   function handlePokemonSelect(pokemon) {
@@ -57,7 +62,14 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
     setScene('')
     setAtmosphere('')
     setChampionVariation('Random')
-    setVisiblePokemonCount(60)
+    setPokemonPageIndex(0)
+  }
+
+  function changePokemonPage(nextPageIndex) {
+    setPokemonPageIndex(nextPageIndex)
+
+    const pokemonGrid = document.querySelector('.pokemon-grid')
+    if (pokemonGrid) pokemonGrid.scrollTop = 0
   }
 
   function handleSubmit(event) {
@@ -178,7 +190,7 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
             id="pokemon-search"
             onChange={(event) => {
               setSearch(event.target.value)
-              setVisiblePokemonCount(60)
+              setPokemonPageIndex(0)
             }}
             placeholder={text.searchPokemon}
             type="search"
@@ -212,14 +224,28 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
               <p className="pokemon-search-empty">{text.noPokemon}</p>
             )}
           </div>
-          {visiblePokemon.length < filteredPokemon.length && (
-            <button
-              className="pokemon-load-more"
-              onClick={() => setVisiblePokemonCount((count) => count + 60)}
-              type="button"
-            >
-              {text.loadMore}
-            </button>
+          {pokemonPageCount > 1 && (
+            <div className="pokemon-pagination" aria-label={text.pokemonPages}>
+              <button
+                className="pokemon-page-button"
+                disabled={pokemonPageIndex === 0}
+                onClick={() => changePokemonPage(pokemonPageIndex - 1)}
+                type="button"
+              >
+                {text.previousPage}
+              </button>
+              <span className="pokemon-page-status">
+                {pokemonPageIndex + 1} / {pokemonPageCount}
+              </span>
+              <button
+                className="pokemon-page-button"
+                disabled={pokemonPageIndex >= pokemonPageCount - 1}
+                onClick={() => changePokemonPage(pokemonPageIndex + 1)}
+                type="button"
+              >
+                {text.nextPage}
+              </button>
+            </div>
           )}
 
           <div className="manual-builder-actions">

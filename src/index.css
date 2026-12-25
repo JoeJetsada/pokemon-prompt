@@ -880,16 +880,39 @@ button {
   text-align: center;
 }
 
-.pokemon-load-more {
-  min-height: 34px;
+.pokemon-pagination {
+  display: flex;
   flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   margin-top: 8px;
+}
+
+.pokemon-page-status {
+  color: #b8c0c1;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.pokemon-page-button {
+  min-height: 34px;
+  min-width: 72px;
+  padding: 5px 10px;
   border: 1px solid #19b989;
   border-radius: 6px;
   background: rgb(25 185 137 / 13%);
   color: #b7f2dd;
   font-size: 11px;
   font-weight: 600;
+}
+
+.pokemon-page-button:disabled {
+  border-color: #424a4c;
+  background: #1b2021;
+  color: #7d8487;
+  cursor: not-allowed;
 }
 
 @media (max-width: 600px) {
