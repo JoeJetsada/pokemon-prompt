@@ -592,6 +592,31 @@ button {
     overflow: hidden;
   }
 
+  .manual-team-builder .manual-builder-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    flex: none;
+    justify-content: space-between;
+    margin: 8px -2px 0;
+    padding: 8px 2px 2px;
+    border-top: 1px solid #293638;
+    background: #111516;
+  }
+
+  .manual-team-builder .manual-builder-actions button {
+    min-height: 44px;
+  }
+
+  .manual-team-builder .manual-builder-actions .manual-reset-button {
+    flex: 1;
+  }
+
+  .manual-team-builder .manual-builder-actions .predict-button {
+    flex: 1.25;
+    min-width: 0;
+  }
+
   .manual-team-builder .team-slots {
     max-height: none;
   }
