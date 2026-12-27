@@ -28,6 +28,8 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
   const [pokemonPageIndex, setPokemonPageIndex] = useState(0)
   const [pokemonFilter, setPokemonFilter] = useState('all')
   const [pokemonType, setPokemonType] = useState('')
+  const [isTypeMenuOpen, setIsTypeMenuOpen] = useState(false)
+  const pokemonTypes = ['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy']
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
@@ -73,6 +75,7 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
     setChampionVariation('Random')
     setPokemonPageIndex(0)
     setPokemonFilter('all')
+    setIsTypeMenuOpen(false)
     setPokemonType('')
   }
 
@@ -194,7 +197,6 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
             </label>
           </div>
 
-          <label className="visually-hidden" htmlFor="pokemon-search">{text.searchPokemon}</label>
           <div className="pokemon-filter-buttons" aria-label={text.pokemonFilter}>
             <button
               className={`pokemon-filter-button ${pokemonFilter === 'all' ? 'is-active' : ''}`}
@@ -206,23 +208,38 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
             >
               {text.allPokemon}
             </button>
-            <select
-              aria-label={text.pokemonTypeFilter}
-              className={`pokemon-type-select ${pokemonFilter === 'type' ? 'is-active' : ''}`}
-              onChange={(event) => {
-                setPokemonFilter(event.target.value ? 'type' : 'all')
-                setPokemonType(event.target.value)
-                setPokemonPageIndex(0)
-              }}
-              value={pokemonFilter === 'type' ? pokemonType : ''}
-            >
-              <option value="">{text.pokemonTypeFilter}</option>
-              {['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'].map((type) => (
-                <option key={type} value={type}>
-                  {text[type] || type}
-                </option>
-              ))}
-            </select>
+            <div className="pokemon-type-menu">
+              <button
+                aria-expanded={isTypeMenuOpen}
+                aria-haspopup="listbox"
+                className={`pokemon-type-button ${pokemonFilter === 'type' ? 'is-active' : ''}`}
+                onClick={() => setIsTypeMenuOpen((isOpen) => !isOpen)}
+                type="button"
+              >
+                {pokemonFilter === 'type' ? (text[pokemonType] || pokemonType) : text.pokemonTypeFilter}
+              </button>
+              {isTypeMenuOpen && (
+                <div className="pokemon-type-popup" role="listbox" aria-label={text.pokemonTypeFilter}>
+                  {pokemonTypes.map((type) => (
+                    <button
+                      aria-selected={pokemonType === type}
+                      className={`pokemon-type-option ${pokemonType === type ? 'is-active' : ''}`}
+                      key={type}
+                      onClick={() => {
+                        setPokemonFilter('type')
+                        setPokemonType(type)
+                        setPokemonPageIndex(0)
+                        setIsTypeMenuOpen(false)
+                      }}
+                      role="option"
+                      type="button"
+                    >
+                      {text[type] || type}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
             <button
               className={`pokemon-filter-button ${pokemonFilter === 'mega' ? 'is-active' : ''}`}
               onClick={() => {
@@ -234,18 +251,6 @@ function PokemonPicker({ locale, onClose, onSubmit, text }) {
               {text.megaPokemon}
             </button>
           </div>
-          <input
-            autoComplete="off"
-            className="picker-search"
-            id="pokemon-search"
-            onChange={(event) => {
-              setSearch(event.target.value)
-              setPokemonPageIndex(0)
-            }}
-            placeholder={text.searchPokemon}
-            type="search"
-            value={search}
-          />
           <p className="active-slot-label">
             {text.slot} {activeSlot + 1}: {text[teamPositions[activeSlot]]}
           </p>

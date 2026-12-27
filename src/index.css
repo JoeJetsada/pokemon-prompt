@@ -18,6 +18,18 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar,
+html::-webkit-scrollbar {
+  display: none;
 }
 
 button,
@@ -619,6 +631,42 @@ button {
 
   .manual-team-builder .team-slots {
     max-height: none;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .manual-team-builder .team-slot {
+    min-height: 42px;
+    padding: 4px 6px;
+  }
+
+  .manual-team-builder .team-slot-pokemon img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .manual-team-builder .manual-select-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+
+  .manual-team-builder .manual-select-fields select {
+    min-height: 30px;
+  }
+
+  .manual-team-builder .pokemon-filter-buttons {
+    min-height: 30px;
+    grid-template-columns: 1fr 1.55fr 1fr;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  .manual-team-builder .pokemon-filter-button,
+  .manual-team-builder .pokemon-type-button,
+  .manual-team-builder .pokemon-type-select {
+    min-height: 30px;
+    height: 30px;
   }
 
   .manual-team-builder .pokemon-grid {
@@ -872,7 +920,7 @@ button {
 .pokemon-filter-buttons {
   display: grid;
   flex: none;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 0.9fr 1.25fr 0.85fr;
   gap: 7px;
   margin-bottom: 8px;
 }
@@ -894,9 +942,16 @@ button {
   color: #b7f2dd;
 }
 
+.pokemon-type-menu {
+  position: relative;
+  min-width: 0;
+}
+
+.pokemon-type-button,
 .pokemon-type-select {
   min-width: 0;
   min-height: 34px;
+  width: 100%;
   padding: 5px 8px;
   border: 1px solid #424a4c;
   border-radius: 6px;
@@ -906,7 +961,48 @@ button {
   font-weight: 600;
 }
 
-.pokemon-type-select.is-active {
+.pokemon-type-button.is-active {
+  border-color: #19b989;
+  background: rgb(25 185 137 / 13%);
+  color: #b7f2dd;
+}
+
+.pokemon-type-popup {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  display: flex;
+  max-height: min(300px, 40vh);
+  flex-direction: column;
+  padding: 4px;
+  border: 1px solid #424a4c;
+  border-radius: 8px;
+  background: #111516;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.pokemon-type-popup::-webkit-scrollbar {
+  display: none;
+}
+
+.pokemon-type-option {
+  min-height: 32px;
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #b8c0c1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pokemon-type-option.is-active {
   border-color: #19b989;
   background: rgb(25 185 137 / 13%);
   color: #b7f2dd;
@@ -918,6 +1014,12 @@ button {
   overflow-y: auto;
   padding: 2px 3px 4px 0;
   overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.pokemon-grid::-webkit-scrollbar {
+  display: none;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -1287,5 +1389,189 @@ button {
 
   .language-toggle button {
     padding: 3px 5px;
+  }
+}
+
+/* Compact team builder on phones. Keep last so it overrides the rules above. */
+@media (max-width: 600px) {
+  .manual-team-builder {
+    padding: 10px 10px 8px;
+  }
+
+  .manual-team-builder h2 {
+    padding-right: 36px;
+    font-size: 18px;
+  }
+
+  .manual-team-builder > p {
+    display: none;
+  }
+
+  .manual-team-builder .manual-team-form {
+    flex: 1;
+    margin-top: 10px;
+  }
+
+  .manual-team-builder .team-slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .manual-team-builder .team-slot {
+    min-height: 38px;
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 0 4px;
+    padding: 3px 4px;
+  }
+
+  .manual-team-builder .team-slot-number {
+    width: 16px;
+    height: 16px;
+    align-self: center;
+    font-size: 9px;
+  }
+
+  .manual-team-builder .team-slot-pokemon {
+    font-size: 10px;
+  }
+
+  .manual-team-builder .team-slot-pokemon img {
+    width: 18px;
+    height: 18px;
+    margin: -2px 2px -2px -2px;
+  }
+
+  .manual-team-builder .manual-select-fields label {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px;
+    font-size: 10px;
+  }
+
+  .manual-team-builder .manual-select-fields select {
+    min-height: 28px;
+    height: 28px;
+    padding: 0 4px;
+  }
+
+  .manual-team-builder .pokemon-filter-button {
+    padding: 2px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .manual-team-builder .pokemon-name {
+    flex: none;
+    line-height: 14px;
+  }
+
+  .manual-team-builder .active-slot-label {
+    margin: 0 0 4px;
+  }
+
+  .manual-team-builder .pokemon-grid {
+    min-height: 0;
+    max-height: none;
+    flex: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-content: start;
+    gap: 5px;
+  }
+
+  .manual-team-builder .pokemon-option {
+    min-width: 0;
+    min-height: 80px;
+    padding: 3px 2px;
+  }
+
+  .manual-team-builder .pokemon-image {
+    width: 38px;
+    height: 38px;
+  }
+
+  .manual-team-builder .pokemon-name {
+    font-size: 10px;
+  }
+
+  .manual-team-builder .pokemon-type {
+    display: none;
+  }
+
+  .manual-team-builder .pokemon-pagination {
+    margin-top: 4px;
+  }
+
+  .manual-team-builder .pokemon-page-button {
+    min-height: 30px;
+  }
+
+  .manual-team-builder .manual-builder-actions {
+    margin-top: 4px;
+    padding-top: 6px;
+  }
+
+  .manual-team-builder .manual-builder-actions button {
+    min-height: 38px;
+  }
+}
+
+/* Phones: show two rows of Pokemon and give the rest of the height to the controls. */
+@media (max-width: 600px) {
+  .manual-team-builder > p {
+    display: none;
+  }
+
+  .manual-team-builder .manual-team-form {
+    margin-top: 8px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .manual-team-builder .team-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .manual-team-builder .team-slot {
+    min-height: 42px;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 2px 6px;
+    padding: 3px 8px;
+  }
+
+  .manual-team-builder .team-slot-number {
+    width: 20px;
+    height: 20px;
+  }
+
+  .manual-team-builder .manual-select-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    margin-bottom: 6px;
+  }
+
+  .manual-team-builder .manual-select-fields label {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+
+  .manual-team-builder .manual-select-fields select {
+    min-height: 28px;
+    height: 28px;
+  }
+
+  .manual-team-builder .pokemon-filter-button,
+  .manual-team-builder .pokemon-type-button {
+    min-height: 32px;
+    height: 32px;
+  }
+
+  /* two 80px cards + 5px gap + 6px grid padding */
+  .manual-team-builder .pokemon-grid {
+    height: 171px;
+    flex: none;
+    grid-auto-rows: 80px;
+  }
+
+  .manual-team-builder .manual-builder-actions {
+    margin-top: auto;
   }
 }
